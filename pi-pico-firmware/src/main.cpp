@@ -231,7 +231,8 @@ int main() {
     HEXA_DBG("board: pico2_w (RP2350)  build: %s %s\n", __DATE__, __TIME__);
     HEXA_DBG("stdio: USB-CDC   scheduler: %llu us tick (%.0f Hz)\n",
            (unsigned long long)kTickPeriodUs, 1e6 / (double)kTickPeriodUs);
-    HEXA_DBG("bt: scanning for a gamepad (pair a PS4/PS5/Xbox pad)\n");
+    HEXA_DBG("bt: not scanning; bonded classic pads reconnect, hold the "
+           "bluetooth button to pair (or to bring back a BLE pad)\n");
     HEXA_DBG("servo: Chica UART up (uart0 GP0/GP1 @ 921600); rail DROPPED "
            "(arms on link-up, energizes %d legs %d ms apart)\n",
            hexa::kNumLegs, hexa::config::kSweepLegIntervalMs);

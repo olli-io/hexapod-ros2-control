@@ -81,38 +81,19 @@ released.
 
 **The firmware does not scan at boot.** Link keys persist in a flash-backed TLV
 bank (`pico_cyw43_driver` wires `btstack_tlv_flash_bank` to
-`hci_set_link_key_db`), so a controller that has paired before reconnects on its
-own with scanning off. Scanning is only needed to meet a *new* pad. Earlier
+`hci_set_link_key_db`), so a BR/EDR (classic) pad that has paired before — PS4,
+PS5, Switch Pro — pages the Pico and reconnects on its own with scanning off.
+Scanning is only needed to meet a *new* pad.
+
+**BLE pads (e.g. Xbox Series) do not reconnect without a scan.** Bluepad32 4.2.0
+has no whitelist auto-connect: a bonded BLE pad advertises, and the Pico only
+connects while it scans. Hold the button at each boot to bring one back. Earlier
 firmware scanned permanently, which left the robot discoverable to anyone — and
 since it binds the first gamepad that becomes ready, a stranger's pad could take
 the pilot slot and yours would be rejected as the second controller.
 
 > A freshly flashed board has no bonded pad, so **hold the button to pair before
 > the robot will respond to anything**.
-
-## Config codegen
-
-The Pico has no filesystem, so the repo's runtime YAMLs are baked into
-`../shared/motion_core/config_generated.hpp` by `../shared/motion_core/tools/gen_config.py`
-before the build — `constexpr` mirrors of leg geometry, joint limits, poses, the
-gait/posture/control config, and the 18 servo calibrations. `hexa_description`
-stays the single source of truth. CMake regenerates it whenever the generator or
-a source YAML changes (the header is git-ignored). Regenerate by hand with
-`python3 ../shared/motion_core/tools/gen_config.py`.
-
-## Build
-
-The Pico is a deploy target (its artifact is the `.uf2`), built in the sim
-container where the ARM toolchain already lives:
-
-```sh
-./hexa deploy --pico          # cmake configure + build; extra args -> cmake --build
-```
-
-Produces `pi-pico-firmware/build/hexa_pico.uf2` (plus `.elf`/`.bin`/`.map`) on
-the host — the tree is bind-mounted. `hexa deploy --pico` runs a one-shot
-`compose run --build` container and never launches the ROS2 sim stack, so
-building firmware is fully separate from `hexa sim up`.
 
 ## Config codegen
 
